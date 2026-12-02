@@ -441,8 +441,9 @@
     </div>
 
     <footer>
-        &copy; 2026 www.L2Archon.gr — All Rights Reserved.
+        &copy; <span id="year">2026</span> www.L2Archon.gr — All Rights Reserved.
     </footer>
+
 
     <script>
         let lang = 'el';
@@ -519,10 +520,14 @@
 
         function closeCard() {
             document.getElementById('cardOverlay').style.display = 'none';
-        }
 
+        }
+     
         function openModal() { document.getElementById('dlModal').style.display = 'flex'; }
         function closeModal() { document.getElementById('dlModal').style.display = 'none'; }
+        
+        document.getElementById('year').innerText = new Date().getFullYear();
+
     </script>
 </body>
 </html>
