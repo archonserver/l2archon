@@ -45,7 +45,7 @@
         .container {
             max-width: 980px;
             width: 100%;
-            padding: 25px 20px 50px;
+            padding: 25px 20px 40px;
             text-align: center;
         }
         .domain-tag {
@@ -85,7 +85,7 @@
             margin-right: auto;
         }
 
-        /* Status Bar (Login & Game Server ON) */
+        /* Status Bar */
         .status-bar {
             display: inline-flex;
             gap: 28px;
@@ -170,6 +170,32 @@
         .card p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; }
         .card strong { color: #ffffff; }
 
+        /* Social Links Bar */
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.25s ease;
+        }
+        .social-btn.twitch:hover { border-color: #9146FF; background: rgba(145, 70, 255, 0.2); color: #d8b4fe; }
+        .social-btn.instagram:hover { border-color: #E1306C; background: rgba(225, 48, 108, 0.2); color: #fbcfe8; }
+        .social-btn.youtube:hover { border-color: #FF0000; background: rgba(255, 0, 0, 0.2); color: #fecaca; }
+
         /* Modal Download */
         .modal {
             display: none;
@@ -223,7 +249,7 @@
 <body>
 
     <div class="top-bar">
-        <button class="lang-switch" onclick="toggleLang()" id="langBtn">EN / ΕΛ</button>
+        <button class="lang-switch" onclick="toggleLang()" id="langBtn">English (EN)</button>
     </div>
 
     <div class="container">
@@ -235,7 +261,7 @@
             Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα.
         </p>
 
-        <!-- Statusi origjinal nga faqja juaj -->
+        <!-- Statusi origjinal -->
         <div class="status-bar">
             <div class="status-item"><span class="dot-on"></span> Login-server: <span class="status-on-text">ON</span></div>
             <div class="status-item"><span class="dot-on"></span> Game-Server: <span class="status-on-text">ON</span></div>
@@ -252,27 +278,3 @@
         <div class="grid">
             <div class="card">
                 <h3>Interlude C6 x35</h3>
-                <p>Best Interlude C6 <strong>x35 Exp</strong> is Coming. <strong>100% Interlude files C6</strong>.</p>
-            </div>
-            <div class="card">
-                <h3>No Pay & Win</h3>
-                <p><strong>No Pay&win</strong> — Δίκαιο παιχνίδι για όλους χωρίς πλεονεκτήματα επί πληρωμή.</p>
-            </div>
-            <div class="card">
-                <h3>No Custom</h3>
-                <p><strong>No custom areas</strong> & <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.</p>
-            </div>
-            <div class="card">
-                <h3>And More...</h3>
-                <p>Balanced classes, active staff, and many more features coming soon!</p>
-            </div>
-        </div>
-
-        <!-- Seksioni 2: Rregullat e Enchant që dhatë -->
-        <h3 class="section-title">Enchant System</h3>
-        <div class="grid">
-            <div class="card">
-                <h3>Enchant Limits</h3>
-                <p>
-                    • Weapon: Min <strong>+3</strong> / Max <strong>+12</strong><br>
-                    • Armor: Min <strong>+3</strong> / Max <strong>+16</strong>
