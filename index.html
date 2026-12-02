@@ -1,284 +1,278 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L2archon — Κάτι εξαιρετικό έρχεται</title>
- <link rel="icon" type="image/png" href="l2favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L2Archon — Κάτι εξαιρετικό έρχεται</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #0b0c10;
+            /* Përdor foton origjinale të faqes suaj bgarchon.jpg */
+            background-image: linear-gradient(rgba(11, 12, 16, 0.72), rgba(11, 12, 16, 0.94)), 
+                              url('bgarchon.jpg');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            color: #e2e8f0;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .top-bar {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: flex-end;
+            padding: 15px 20px 0;
+        }
+        .lang-switch {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #d4af37;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .lang-switch:hover { background: rgba(212, 175, 55, 0.15); }
 
+        .container {
+            max-width: 980px;
+            width: 100%;
+            padding: 25px 20px 50px;
+            text-align: center;
+        }
+        .domain-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            background: rgba(212, 175, 55, 0.08);
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+        h1 span { color: #d4af37; }
+        h2.coming-title {
+            font-size: 1.6rem;
+            color: #f8fafc;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        p.subtitle {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
 
-   
+        /* Status Bar (Login & Game Server ON) */
+        .status-bar {
+            display: inline-flex;
+            gap: 28px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 30px;
+            border-radius: 8px;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+        .status-item { display: flex; align-items: center; gap: 10px; }
+        .dot-on {
+            width: 10px; height: 10px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+        }
+        .status-on-text { color: #22c55e; font-weight: 700; }
 
+        /* Buttons */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .btn {
+            padding: 14px 32px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+        }
+        .btn-discord {
+            background: #5865F2;
+            color: #ffffff;
+            box-shadow: 0 4px 18px rgba(88, 101, 242, 0.4);
+        }
+        .btn-discord:hover { background: #4752C4; transform: translateY(-2px); }
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #aa8220);
+            color: #0b0c10;
+            box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212, 175, 55, 0.55); }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    body {
-      min-height: 100vh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-          background: linear-gradient(rgba(15, 23, 42, 0.30), rgba(30, 41, 59, 0.40)), url('bg.png') no-repeat center center fixed;
+        /* Sections & Cards */
+        .section-title {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 1.4rem;
+            margin: 35px 0 20px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            text-align: left;
+        }
+        .card {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 10px;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+        .card:hover { border-color: rgba(212, 175, 55, 0.55); transform: translateY(-2px); }
+        .card h3 {
+            color: #d4af37;
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+        .card p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; }
+        .card strong { color: #ffffff; }
 
-    background-size: cover;
+        /* Modal Download */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+        }
+        .modal-box {
+            background: #111827;
+            border: 1px solid #d4af37;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+        .modal-box h2 { font-family: 'Cinzel', serif; color: #d4af37; margin-bottom: 12px; }
+        .dl-link {
+            display: block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #fff;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .dl-link:hover { background: rgba(212, 175, 55, 0.15); }
+        .close-btn {
+            margin-top: 15px;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            text-decoration: underline;
+        }
 
-      color: #f8fafc;
-      text-align: center;
-    }
-    .card {
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      position: relative;
-      z-index: 2;
-
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.02);
-      padding: 48px 32px;
-    }
-    .domain {
-      display: inline-block;
-      font-size: 1.05rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      padding: 8px 20px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
-    h1 {
-      font-size: 2.6rem;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 16px;
-      color: #ffffff;
-    }
-    p.subtitle {
-      font-size: 1.12rem;
-      line-height: 1.6;
-      color: #cbd5e1;
-      max-width: 680px;
-      margin-bottom: 30px;
-    }
-    .specs {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 32px;
-      font-size: 1.05rem;
-      color: #e2e8f0;
-    }
-    .social-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-    .discord-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 42px;
-      background-color: #5865F2;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0 14px;
-      border-radius: 12px;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 8px 20px rgba(88, 101, 242, 0.35);
-    }
-    .discord-btn:hover {
-      background-color: #4752C4;
-      transform: translateY(-2px);
-    }
-    .discord-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-    .social-icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 12px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .social-icon-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.1);
-    }
-    .social-icon-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-    .youtube-btn {
-      background-color: #FF0000;
-      box-shadow: 0 8px 20px rgba(255, 0, 0, 0.35);
-    }
-    .twitch-btn {
-      background-color: #9146FF;
-      box-shadow: 0 8px 20px rgba(145, 70, 255, 0.35);
-    }
-    .instagram-btn {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      box-shadow: 0 8px 20px rgba(220, 39, 67, 0.35);
-    }
-    .server-status {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-      max-width: 380px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .status-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .status-label {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-    .status-box {
-      min-width: 92px;
-      padding: 8px 16px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      border-radius: 6px;
-      text-align: center;
-      letter-spacing: 0.5px;
-      transition: background-color 0.2s ease;
-    }
-    .status-on {
-      background-color: #00a65a;
-      box-shadow: 0 0 12px rgba(0, 166, 90, 0.45);
-    }
-    .status-off {
-      background-color: #dd4b39;
-      box-shadow: 0 0 12px rgba(221, 75, 57, 0.45);
-    }
-  .archon-watermark {
-    position: fixed;
-    top: 3%;
-    left: 70%;
-    transform: translateX(-50%);
-    width: 1050px;
-    max-width: 98vw;
-    opacity: 0.90;
-    z-index: 1;
-    pointer-events: none;
-    mix-blend-mode: screen;
-    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, black 20%, transparent 78%);
-    mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, black 20%, transparent 78%);
-  }
-
-
-  @media (max-width: 900px) {
-    .archon-watermark {
-      width: 98vw;
-      top: 4%;
-      opacity: 0.30;
-    }
-  }
-
-
-  </style>
+        footer {
+            margin-top: auto;
+            padding: 25px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <div class="domain">www.L2Archon.gr</div>
-    <h1>Κάτι εξαιρετικό έρχεται</h1>
-    <p class="subtitle">Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα.</p>
 
-    <ul class="specs">
-      <li>Best Interlude C6 x35 Exp is Coming...</li>
-      <li>No Pay&amp;win</li>
-      <li>No customs areas</li>
-      <li>No customs Items</li>
-      <li>100% Interlude files C6</li>
-      <li>Max Enchant armor +16</li>
-      <li>Max Enchant weapon +12</li>
-      <li>And many more features...</li>
-    </ul>
-
-    <div class="social-buttons">
-      <a href="https://discord.com/invite/QVpvMrgR" target="_blank" rel="noopener noreferrer" class="discord-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-        </svg>
-        <span> Discord</span>
-      </a>
-
-      <a href="https://www.youtube.com/channel/UCes1Crkty7RcwJ5zfeq3e9A" target="_blank" rel="noopener noreferrer" class="social-icon-btn youtube-btn" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-        </svg>
-      </a>
-
-      <a href="https://www.twitch.tv/l2archon" target="_blank" rel="noopener noreferrer" class="social-icon-btn twitch-btn" aria-label="Twitch">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
-        </svg>
-      </a>
-
-      <a href="https://instagram.com/l2archon" target="_blank" rel="noopener noreferrer" class="social-icon-btn instagram-btn" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-      </a>
+    <div class="top-bar">
+        <button class="lang-switch" onclick="toggleLang()" id="langBtn">EN / ΕΛ</button>
     </div>
 
-    <div class="server-status">
-      <div class="status-row">
-        <span class="status-label">Login-server</span>
-        <div class="status-box">ON</div>
-      </div>
-      <div class="status-row">
-        <span class="status-label">Game-Server</span>
-        <div class="status-box">ON</div>
-      </div>
-    </div>
-  </div>
+    <div class="container">
+        <div class="domain-tag">www.L2Archon.gr</div>
+        <h1>L2<span>ARCHON</span></h1>
+        
+        <h2 class="coming-title" data-el="Κάτι εξαιρετικό έρχεται" data-en="Something Great is Coming">Κάτι εξαιρετικό έρχεται</h2>
+        <p class="subtitle" data-el="Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα." data-en="We are preparing something special. Stay tuned — we will be with you very soon.">
+            Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα.
+        </p>
 
-  <script>
-    document.querySelectorAll('.status-box').forEach(box => {
-      const text = box.textContent.trim().toUpperCase();
-      if (text === 'ON') {
-        box.classList.add('status-on');
-      } else {
-        box.classList.add('status-off');
-      }
-    });
-  </script>
- <img src="bgarchon.jpg" alt="L2Archon Is Back" class="archon-watermark">
+        <!-- Statusi origjinal nga faqja juaj -->
+        <div class="status-bar">
+            <div class="status-item"><span class="dot-on"></span> Login-server: <span class="status-on-text">ON</span></div>
+            <div class="status-item"><span class="dot-on"></span> Game-Server: <span class="status-on-text">ON</span></div>
+        </div>
 
+        <!-- Butonat kryesorë -->
+        <div class="buttons">
+            <a href="https://discord.com" target="_blank" class="btn btn-discord">Discord</a>
+            <button class="btn btn-gold" onclick="openModal()" data-el="Download Patch (Σύντομα)" data-en="Download Patch (Soon)">Download Patch (Σύντομα)</button>
+        </div>
 
-</body>
-</html>
+        <!-- Seksioni 1: Informacionet origjinale të serverit -->
+        <h3 class="section-title" data-el="Χαρακτηριστικά Server" data-en="Server Features">Χαρακτηριστικά Server</h3>
+        <div class="grid">
+            <div class="card">
+                <h3>Interlude C6 x35</h3>
+                <p>Best Interlude C6 <strong>x35 Exp</strong> is Coming. <strong>100% Interlude files C6</strong>.</p>
+            </div>
+            <div class="card">
+                <h3>No Pay & Win</h3>
+                <p><strong>No Pay&win</strong> — Δίκαιο παιχνίδι για όλους χωρίς πλεονεκτήματα επί πληρωμή.</p>
+            </div>
+            <div class="card">
+                <h3>No Custom</h3>
+                <p><strong>No custom areas</strong> & <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.</p>
+            </div>
+            <div class="card">
+                <h3>And More...</h3>
+                <p>Balanced classes, active staff, and many more features coming soon!</p>
+            </div>
+        </div>
+
+        <!-- Seksioni 2: Rregullat e Enchant që dhatë -->
+        <h3 class="section-title">Enchant System</h3>
+        <div class="grid">
+            <div class="card">
+                <h3>Enchant Limits</h3>
+                <p>
+                    • Weapon: Min <strong>+3</strong> / Max <strong>+12</strong><br>
+                    • Armor: Min <strong>+3</strong> / Max <strong>+16</strong>
