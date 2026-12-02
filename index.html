@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L2Archon — Something Great is Coming</title>
+    <title>L2Archon — Interlude C6 x35</title>
+   
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b0c10' stroke='%23d4af37' stroke-width='6'/><text x='50%' y='66%' font-family='serif' font-weight='bold' font-size='52' fill='%23d4af37' text-anchor='middle'>L2</text></svg>">
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background-color: #0b0c10;
-            background-image: linear-gradient(rgba(11, 12, 16, 0.72), rgba(11, 12, 16, 0.95)), 
-                              url('bgarchon.jpg');
-            background-size: 145% auto;
-            background-position: right top;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            background-color: #090a0f;
+            /* Sfond 100% i pastër me efekt ndriçimi të artë në qendër */
+            background-image: radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.14) 0%, rgba(9, 10, 15, 1) 65%);
             color: #e2e8f0;
             font-family: 'Montserrat', sans-serif;
             min-height: 100vh;
@@ -26,9 +24,22 @@
             width: 100%;
             max-width: 1000px;
             display: flex;
-            justify-content: flex-end;
-            padding: 15px 20px 0;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px 0;
         }
+        .top-socials {
+            display: flex;
+            gap: 12px;
+        }
+        .top-socials a {
+            color: #94a3b8;
+            transition: color 0.2s, transform 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .top-socials a:hover { color: #d4af37; transform: translateY(-2px); }
+
         .lang-switch {
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(212, 175, 55, 0.4);
@@ -62,22 +73,22 @@
         }
         h1 {
             font-family: 'Cinzel', serif;
-            font-size: 3.5rem;
+            font-size: 3.6rem;
             font-weight: 800;
             color: #ffffff;
-            text-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
             letter-spacing: 3px;
             margin-bottom: 8px;
         }
         h1 span { color: #d4af37; }
         h2.coming-title {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             color: #f8fafc;
             margin-bottom: 10px;
             font-weight: 700;
         }
         p.subtitle {
-            color: #cbd5e1;
+            color: #94a3b8;
             font-size: 1.05rem;
             margin-bottom: 28px;
             max-width: 650px;
@@ -90,7 +101,7 @@
             display: inline-flex;
             gap: 28px;
             background: rgba(15, 23, 42, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 12px 30px;
             border-radius: 8px;
             margin-bottom: 28px;
@@ -111,7 +122,7 @@
             justify-content: center;
             gap: 16px;
             flex-wrap: wrap;
-            margin-bottom: 40px;
+            margin-bottom: 45px;
         }
         .btn {
             padding: 14px 32px;
@@ -142,7 +153,7 @@
         .section-title {
             font-family: 'Cinzel', serif;
             color: #d4af37;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             margin: 35px 0 20px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
@@ -154,13 +165,13 @@
             text-align: left;
         }
         .card {
-            background: rgba(15, 23, 42, 0.88);
+            background: rgba(15, 23, 42, 0.75);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 20px;
+            padding: 22px;
             border-radius: 10px;
             transition: border-color 0.3s, transform 0.2s;
         }
-        .card:hover { border-color: rgba(212, 175, 55, 0.55); transform: translateY(-2px); }
+        .card:hover { border-color: rgba(212, 175, 55, 0.55); transform: translateY(-3px); }
         .card h3 {
             color: #d4af37;
             font-family: 'Cinzel', serif;
@@ -176,22 +187,23 @@
             justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
-            margin-top: 40px;
+            margin-top: 45px;
         }
         .social-btn {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
+            gap: 9px;
+            padding: 11px 22px;
             border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
             color: #fff;
-            background: rgba(15, 23, 42, 0.9);
+            background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.12);
             transition: all 0.25s ease;
         }
+        .social-btn.discord:hover { border-color: #5865F2; background: rgba(88, 101, 242, 0.2); color: #c7d2fe; }
         .social-btn.twitch:hover { border-color: #9146FF; background: rgba(145, 70, 255, 0.2); color: #d8b4fe; }
         .social-btn.instagram:hover { border-color: #E1306C; background: rgba(225, 48, 108, 0.2); color: #fbcfe8; }
         .social-btn.youtube:hover { border-color: #FF0000; background: rgba(255, 0, 0, 0.2); color: #fecaca; }
@@ -249,6 +261,15 @@
 <body>
 
     <div class="top-bar">
+        <div class="top-socials">
+            <a href="https://discord.com" target="_blank" title="Discord">Discord</a>
+            <span style="color:#334155;">•</span>
+            <a href="https://twitch.tv" target="_blank" title="Twitch">Twitch</a>
+            <span style="color:#334155;">•</span>
+            <a href="https://instagram.com" target="_blank" title="Instagram">Instagram</a>
+            <span style="color:#334155;">•</span>
+            <a href="https://youtube.com" target="_blank" title="YouTube">YouTube</a>
+        </div>
         <button class="lang-switch" onclick="toggleLang()" id="langBtn">Ελληνικά (ΕΛ)</button>
     </div>
 
@@ -261,28 +282,3 @@
 
         <!-- Server Status -->
         <div class="status-bar">
-            <div class="status-item"><span class="dot-on"></span> Login-server: <span class="status-on-text">ON</span></div>
-            <div class="status-item"><span class="dot-on"></span> Game-Server: <span class="status-on-text">ON</span></div>
-        </div>
-
-        <!-- Main Buttons -->
-        <div class="buttons">
-            <a href="https://discord.com" target="_blank" class="btn btn-discord">Discord</a>
-            <button class="btn btn-gold" onclick="openModal()" id="t-dl">Download Patch (Soon)</button>
-        </div>
-
-        <!-- Section 1: Server Features -->
-        <h3 class="section-title" id="t-feat">Server Features</h3>
-        <div class="grid">
-            <div class="card">
-                <h3>Interlude C6 x35</h3>
-                <p>Best Interlude C6 <strong>x35 Exp</strong> is Coming. <strong>100% Interlude files C6</strong>.</p>
-            </div>
-            <div class="card">
-                <h3>No Pay &amp; Win</h3>
-                <p id="t-p2w"><strong>No Pay&amp;win</strong> — Fair gameplay for everyone with no paid advantages.</p>
-            </div>
-            <div class="card">
-                <h3>No Custom</h3>
-                <p id="t-cust"><strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Authentic Interlude experience.</p>
-            </div>
