@@ -1,19 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L2Archon — Interlude C6 x35</title>
-    <link rel="icon" type="image/png" href="l2favicon.png">
-
-   
+    <title>L2Archon — Κάτι εξαιρετικό έρχεται</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b0c10' stroke='%23d4af37' stroke-width='6'/><text x='50%' y='66%' font-family='serif' font-weight='bold' font-size='52' fill='%23d4af37' text-anchor='middle'>L2</text></svg>">
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             background-color: #090a0f;
-            /* Sfond 100% i pastër me efekt ndriçimi të artë në qendër */
             background-image: radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.14) 0%, rgba(9, 10, 15, 1) 65%);
             color: #e2e8f0;
             font-family: 'Montserrat', sans-serif;
@@ -33,14 +29,14 @@
         .top-socials {
             display: flex;
             gap: 12px;
+            font-size: 0.9rem;
         }
         .top-socials a {
             color: #94a3b8;
-            transition: color 0.2s, transform 0.2s;
-            display: flex;
-            align-items: center;
+            text-decoration: none;
+            transition: color 0.2s;
         }
-        .top-socials a:hover { color: #d4af37; transform: translateY(-2px); }
+        .top-socials a:hover { color: #d4af37; }
 
         .lang-switch {
             background: rgba(15, 23, 42, 0.85);
@@ -90,7 +86,7 @@
             font-weight: 700;
         }
         p.subtitle {
-            color: #94a3b8;
+            color: #cbd5e1;
             font-size: 1.05rem;
             margin-bottom: 28px;
             max-width: 650px;
@@ -98,7 +94,6 @@
             margin-right: auto;
         }
 
-        /* Status Bar */
         .status-bar {
             display: inline-flex;
             gap: 28px;
@@ -118,7 +113,6 @@
         }
         .status-on-text { color: #22c55e; font-weight: 700; }
 
-        /* Buttons */
         .buttons {
             display: flex;
             justify-content: center;
@@ -151,7 +145,6 @@
         }
         .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212, 175, 55, 0.55); }
 
-        /* Sections & Cards */
         .section-title {
             font-family: 'Cinzel', serif;
             color: #d4af37;
@@ -183,7 +176,6 @@
         .card p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; }
         .card strong { color: #ffffff; }
 
-        /* Social Links Bar */
         .socials {
             display: flex;
             justify-content: center;
@@ -210,7 +202,6 @@
         .social-btn.instagram:hover { border-color: #E1306C; background: rgba(225, 48, 108, 0.2); color: #fbcfe8; }
         .social-btn.youtube:hover { border-color: #FF0000; background: rgba(255, 0, 0, 0.2); color: #fecaca; }
 
-        /* Modal Download */
         .modal {
             display: none;
             position: fixed;
@@ -264,23 +255,27 @@
 
     <div class="top-bar">
         <div class="top-socials">
-            <a href="https://discord.com" target="_blank" title="Discord">Discord</a>
+            <a href="https://discord.com" target="_blank">Discord</a>
             <span style="color:#334155;">•</span>
-            <a href="https://twitch.tv" target="_blank" title="Twitch">Twitch</a>
+            <a href="https://twitch.tv" target="_blank">Twitch</a>
             <span style="color:#334155;">•</span>
-            <a href="https://instagram.com" target="_blank" title="Instagram">Instagram</a>
+            <a href="https://instagram.com" target="_blank">Instagram</a>
             <span style="color:#334155;">•</span>
-            <a href="https://youtube.com" target="_blank" title="YouTube">YouTube</a>
+            <a href="https://youtube.com" target="_blank">YouTube</a>
         </div>
-        <button class="lang-switch" onclick="toggleLang()" id="langBtn">Ελληνικά (ΕΛ)</button>
+        <button class="lang-switch" onclick="toggleLang()" id="langBtn">English (EN)</button>
     </div>
 
     <div class="container">
         <div class="domain-tag">www.L2Archon.gr</div>
         <h1>L2<span>ARCHON</span></h1>
         
-        <h2 class="coming-title" id="t-title">Something Great is Coming</h2>
-        <p class="subtitle" id="t-sub">We are preparing something special. Stay tuned — we will be with you very soon.</p>
+        <h2 class="coming-title" id="t-title">Κάτι εξαιρετικό έρχεται</h2>
+        <p class="subtitle" id="t-sub">Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα.</p>
 
-        <!-- Server Status -->
         <div class="status-bar">
+            <div class="status-item"><span class="dot-on"></span> Login-server: <span class="status-on-text">ON</span></div>
+            <div class="status-item"><span class="dot-on"></span> Game-Server: <span class="status-on-text">ON</span></div>
+        </div>
+
+        <div class="buttons">
