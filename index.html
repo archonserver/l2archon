@@ -281,3 +281,134 @@
         </div>
 
         <div class="buttons">
+            <a href="https://discord.com" target="_blank" class="btn btn-discord">Discord</a>
+            <button class="btn btn-gold" onclick="openModal()" id="t-dl">Download Patch (Σύντομα)</button>
+        </div>
+
+        <h3 class="section-title" id="t-feat">Χαρακτηριστικά Server</h3>
+        <div class="grid">
+            <div class="card">
+                <h3>Interlude C6 x35</h3>
+                <p>Best Interlude C6 <strong>x35 Exp</strong> is Coming. <strong>100% Interlude files C6</strong>.</p>
+            </div>
+            <div class="card">
+                <h3>No Pay &amp; Win</h3>
+                <p id="t-p2w"><strong>No Pay&amp;win</strong> — Δίκαιο παιχνίδι για όλους χωρίς πλεονεκτήματα επί πληρωμή.</p>
+            </div>
+            <div class="card">
+                <h3>No Custom</h3>
+                <p id="t-cust"><strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.</p>
+            </div>
+            <div class="card">
+                <h3>And More...</h3>
+                <p id="t-more">Ισορροπημένες κλάσεις, ενεργό staff και πολλά περισσότερα χαρακτηριστικά σύντομα!</p>
+            </div>
+        </div>
+
+        <h3 class="section-title">Enchant System</h3>
+        <div class="grid">
+            <div class="card">
+                <h3>Enchant Limits</h3>
+                <p>
+                    • Weapon: Min <strong>+3</strong> / Max <strong>+12</strong><br>
+                    • Armor: Min <strong>+3</strong> / Max <strong>+16</strong>
+                </p>
+            </div>
+            <div class="card">
+                <h3>Normal Scroll</h3>
+                <p>
+                    • S-Grade Weapon Scroll: <strong>55%</strong> success rate.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Blessed Scrolls</h3>
+                <p id="t-bless">
+                    • Success Rate: <strong>100%</strong> (<strong>x3 Point</strong>)<br>
+                    • Αναβαθμίζει κατά +3 χωρίς ρίσκο.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Crystal Armor Scroll</h3>
+                <p>
+                    • From <strong>+12 till +16</strong><br>
+                    • Success Rate: <strong>95%</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="socials">
+            <a href="https://discord.com" target="_blank" class="social-btn discord">Discord</a>
+            <a href="https://twitch.tv" target="_blank" class="social-btn twitch">Twitch</a>
+            <a href="https://instagram.com" target="_blank" class="social-btn instagram">Instagram</a>
+            <a href="https://youtube.com" target="_blank" class="social-btn youtube">YouTube</a>
+        </div>
+    </div>
+
+    <div id="dlModal" class="modal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box">
+            <h2>L2Archon Downloads</h2>
+            <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:15px;" id="t-mtxt">Τα αρχεία του server θα ανέβουν πολύ σύντομα στο Discord μας:</p>
+            <a href="https://discord.com" target="_blank" class="dl-link" id="t-mbtn">Μπες στο Discord για Ενημερώσεις</a>
+            <button class="close-btn" onclick="closeModal()" id="t-mclose">Κλείσιμο</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 www.L2Archon.gr — All Rights Reserved.
+    </footer>
+
+    <script>
+        let lang = 'el';
+        const texts = {
+            el: {
+                btn: "English (EN)",
+                title: "Κάτι εξαιρετικό έρχεται",
+                sub: "Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα.",
+                dl: "Download Patch (Σύντομα)",
+                feat: "Χαρακτηριστικά Server",
+                p2w: "<strong>No Pay&amp;win</strong> — Δίκαιο παιχνίδι για όλους χωρίς πλεονεκτήματα επί πληρωμή.",
+                cust: "<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.",
+                more: "Ισορροπημένες κλάσεις, ενεργό staff και πολλά περισσότερα χαρακτηριστικά σύντομα!",
+                bless: "• Success Rate: <strong>100%</strong> (<strong>x3 Point</strong>)<br>• Αναβαθμίζει κατά +3 χωρίς ρίσκο.",
+                mtxt: "Τα αρχεία του server θα ανέβουν πολύ σύντομα στο Discord μας:",
+                mbtn: "Μπες στο Discord για Ενημερώσεις",
+                mclose: "Κλείσιμο"
+            },
+            en: {
+                btn: "Ελληνικά (ΕΛ)",
+                title: "Something Great is Coming",
+                sub: "We are preparing something special. Stay tuned — we will be with you very soon.",
+                dl: "Download Patch (Soon)",
+                feat: "Server Features",
+                p2w: "<strong>No Pay&amp;win</strong> — Fair gameplay for everyone with no paid advantages.",
+                cust: "<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Authentic Interlude experience.",
+                more: "Balanced classes, active staff, and many more features coming soon!",
+                bless: "• Success Rate: <strong>100%</strong> (<strong>x3 Point</strong>)<br>• Upgrades by +3 with zero risk.",
+                mtxt: "Server files will be uploaded very soon on our Discord:",
+                mbtn: "Join Discord for Updates",
+                mclose: "Close"
+            }
+        };
+
+        function toggleLang() {
+            lang = lang === 'el' ? 'en' : 'el';
+            const t = texts[lang];
+            document.getElementById('langBtn').innerText = t.btn;
+            document.getElementById('t-title').innerText = t.title;
+            document.getElementById('t-sub').innerText = t.sub;
+            document.getElementById('t-dl').innerText = t.dl;
+            document.getElementById('t-feat').innerText = t.feat;
+            document.getElementById('t-p2w').innerHTML = t.p2w;
+            document.getElementById('t-cust').innerHTML = t.cust;
+            document.getElementById('t-more').innerText = t.more;
+            document.getElementById('t-bless').innerHTML = t.bless;
+            document.getElementById('t-mtxt').innerText = t.mtxt;
+            document.getElementById('t-mbtn').innerText = t.mbtn;
+            document.getElementById('t-mclose').innerText = t.mclose;
+        }
+        function openModal() { document.getElementById('dlModal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('dlModal').style.display = 'none'; }
+    </script>
+</body>
+</html>
+
