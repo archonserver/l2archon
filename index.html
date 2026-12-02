@@ -342,6 +342,31 @@
             color: #64748b;
             font-size: 0.85rem;
         }
+                /* Mobile optimization for Android & iOS */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 15px 0;
+            }
+            h1 {
+                font-size: 2.3rem;
+                letter-spacing: 3px;
+            }
+            .status-bar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 20px;
+            }
+            body::before {
+                background-size: 420px auto;
+                background-position: center 75px;
+                opacity: 0.14;
+                -webkit-mask-image: radial-gradient(ellipse 200px 110px at 50% 160px, black 5%, transparent 70%);
+                mask-image: radial-gradient(ellipse 200px 110px at 50% 160px, black 5%, transparent 70%);
+            }
+        }
+
     </style>
 </head>
 <body>
