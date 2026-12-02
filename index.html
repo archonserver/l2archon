@@ -33,6 +33,20 @@
             -webkit-mask-image: radial-gradient(ellipse 380px 180px at 80% 245px, black 5%, transparent 78%);
             mask-image: radial-gradient(ellipse 380px 180px at 80% 245px, black 5%, transparent 78%);
         }
+              body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url('bgdarkelf.png');
+            background-size: auto 95vh;
+            background-position: -60px center;
+            background-repeat: no-repeat;
+            opacity: 0.22;
+            z-index: 0;
+            pointer-events: none;
+            -webkit-mask-image: linear-gradient(to right, black 15%, transparent 45%);
+            mask-image: linear-gradient(to right, black 15%, transparent 45%);
+        }
 
 
         .top-bar, .container, footer {
