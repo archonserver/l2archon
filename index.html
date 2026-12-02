@@ -23,15 +23,17 @@
             position: fixed;
             inset: 0;
             background-image: url('bgarchon.jpg');
-            background-size: 650px auto;
-            background-position: right top;
+            background-size: 880px auto;
+            background-position: right 95px;
             background-repeat: no-repeat;
-            opacity: 0.25;
+            opacity: 0.22;
             z-index: 0;
             pointer-events: none;
-            -webkit-mask-image: radial-gradient(circle at 85% 20%, black 15%, transparent 48%);
-            mask-image: radial-gradient(circle at 85% 20%, black 15%, transparent 48%);
+            filter: blur(0.4px) contrast(1.1);
+            -webkit-mask-image: radial-gradient(ellipse 380px 180px at 80% 245px, black 5%, transparent 68%);
+            mask-image: radial-gradient(ellipse 380px 180px at 80% 245px, black 5%, transparent 68%);
         }
+
 
         .top-bar, .container, footer {
             position: relative;
