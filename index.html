@@ -18,20 +18,21 @@
             flex-direction: column;
             align-items: center;
         }
-                body::before {
+        body::before {
             content: "";
             position: fixed;
             inset: 0;
             background-image: url('bgarchon.jpg');
-            background-size: 135% auto;
+            background-size: 650px auto;
             background-position: right top;
             background-repeat: no-repeat;
-            opacity: 0.18;
+            opacity: 0.25;
             z-index: 0;
             pointer-events: none;
-            -webkit-mask-image: radial-gradient(circle at 75% 30%, black 20%, transparent 75%);
-            mask-image: radial-gradient(circle at 75% 30%, black 20%, transparent 75%);
+            -webkit-mask-image: radial-gradient(circle at 85% 20%, black 15%, transparent 48%);
+            mask-image: radial-gradient(circle at 85% 20%, black 15%, transparent 48%);
         }
+
         .top-bar, .container, footer {
             position: relative;
             z-index: 1;
