@@ -236,7 +236,16 @@
             font-size: 1.05rem;
             margin-bottom: 8px;
         }
-        .card p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.6; }
+                .card p {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
         .card strong { color: #ffffff; }
 
         /* Expanded card modal window */
