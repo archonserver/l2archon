@@ -268,11 +268,15 @@
             max-width: 940px;
             width: 100%;
             min-height: 360px;
-            padding: 40px;
+            max-height: 85vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 35px 25px 50px 25px;
             text-align: left;
             position: relative;
             animation: zoomIn 0.22s ease-out;
         }
+
         @keyframes zoomIn {
             from { transform: scale(0.88); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
