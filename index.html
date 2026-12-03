@@ -19,14 +19,17 @@
             align-items: center;
         }
 
-        .main-logo {
+.main-logo {
   max-width: 480px;
   width: 90%;
   height: auto;
   display: block;
   margin: 0 auto 15px auto;
-  filter: drop-shadow(0px 10px 25px rgba(0, 0, 0, 0.9));
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 46% 44% at 50% 50%, black 55%, transparent 98%);
+  mask-image: radial-gradient(ellipse 46% 44% at 50% 50%, black 55%, transparent 98%);
 }
+
 
         body::before {
             content: "";
