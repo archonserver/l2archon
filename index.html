@@ -206,9 +206,11 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 22px;
             border-radius: 10px;
-            transition: border-color 0.3s, transform 0.2s;
+            transition: border-color 0.3s, transform 0.2s, box-shadow 0.3s;
             cursor: pointer;
             position: relative;
+            height: 175px;
+            overflow: hidden;
         }
         .card::after {
             content: "⤢";
@@ -219,7 +221,12 @@
             font-size: 0.9rem;
             transition: color 0.2s;
         }
-        .card:hover { border-color: rgba(212, 175, 55, 0.55); transform: translateY(-3px); }
+        .card:hover {
+            border-color: #f3d06b;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.45), inset 0 0 10px rgba(212, 175, 55, 0.15);
+            transform: translateY(-3px);
+        }
+
         .card:hover::after { color: #d4af37; }
         .card h3 {
             color: #d4af37;
