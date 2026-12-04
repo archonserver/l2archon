@@ -456,6 +456,43 @@ li img {
 
 
 
+        .castle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .castle-item {
+            background: rgba(15, 13, 10, 0.85);
+            border: 1px solid #5c4d3c;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+        }
+        .castle-item img {
+            width: 100%;
+            height: 95px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid #d4af37;
+            margin-bottom: 6px;
+        }
+        .castle-item h4 {
+            color: #d4af37;
+            margin: 4px 0;
+            font-size: 15px;
+        }
+        .castle-item span {
+            display: block;
+            font-size: 12px;
+            color: #e0d6c8;
+            line-height: 1.4;
+        }
+        @media (max-width: 768px) {
+            .castle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
 
 
@@ -593,16 +630,66 @@ li img {
                     <img src="icons/icon_name.png" alt=""> Balance adjustments and new events announced on Discord.
                 </p>
             </div>
-
             <div class="card">
                 <h3>Castle</h3>
-                <p>
-                    <img src="icons/icon_name.png" alt=""> Siege Schedule: <strong>Every Week (Sunday)</strong><br>
-                    <img src="icons/icon_name.png" alt=""> Castle Lord Reward: <strong>Gold Name &amp; Crown</strong><br>
-                    <img src="icons/icon_name.png" alt=""> Siege Defense Bonus: <strong>1000 Clan Reputation</strong><br>
-                    <img src="icons/icon_name.png" alt=""> Castle Lord Login: <strong>Global Announcement</strong>
-                </p>
+                <div class="castle-grid">
+                    <div class="castle-item">
+                        <img src="castle/inadril.jpg" alt="Innadril Castle">
+                        <h4>Innadril Castle</h4>
+                        <span class="c-day" data-en="Wednesday" data-el="Τετάρτη">Wednesday</span>
+                        <span>09 Dec 2026 — <strong>16:00</strong></span>
+                    </div>
+                    <div class="castle-item">
+                        <img src="castle/dion.jpg" alt="Dion Castle">
+                        <h4>Dion Castle</h4>
+                        <span class="c-day" data-en="Thursday" data-el="Πέμπτη">Thursday</span>
+                        <span>10 Dec 2026 — <strong>01:00</strong></span>
+                    </div>
+                    <div class="castle-item">
+                        <img src="castle/gludio.jpg" alt="Gludio Castle">
+                        <h4>Gludio Castle</h4>
+                        <span class="c-day" data-en="Thursday" data-el="Πέμπτη">Thursday</span>
+                        <span>10 Dec 2026 — <strong>18:00</strong></span>
+                    </div>
+                    <div class="castle-item">
+                        <img src="castle/schuttgart.jpg" alt="Schuttgart Castle">
+                        <h4>Schuttgart Castle</h4>
+                        <span class="c-day" data-en="Friday" data-el="Παρασκευή">Friday</span>
+                        <span>11 Dec 2026 — <strong>16:00</strong></span>
+                    </div>
+                    <div class="castle-item">
+                        <img src="castle/giran.jpg" alt="Giran Castle">
+                        <h4>Giran Castle</h4>
+                        <span class="c-day" data-en="Friday" data-el="Παρασκευή">Friday</span>
+                        <span>11 Dec 2026 — <strong>18:00</strong></span>
+                    </div>
+                    <div class="castle-item">
+                        <img src="castle/goddard.jpg" alt="Goddard Castle">
+                        <h4>Goddard Castle</h4>
+                        <span class="c-day" data-en="Saturday" data-el="Σάββατο">Saturday</span>
+                        <span>12 Dec 2026 — <strong>17:00</strong></span>
+                    </div>
+                    <div class="castle-item">
+                        <img src="castle/aden.jpg" alt="Aden Castle">
+                        <h4>Aden Castle</h4>
+                        <span class="c-day" data-en="Saturday" data-el="Σάββατο">Saturday</span>
+                        <span>12 Dec 2026 — <strong>21:00</strong></span>
+                    </div>
+                    <div class="castle-item">
+                        <img src="castle/rune.jpg" alt="Rune Castle">
+                        <h4>Rune Castle</h4>
+                        <span class="c-day" data-en="Sunday" data-el="Κυριακή">Sunday</span>
+                        <span>13 Dec 2026 — <strong>16:00</strong></span>
+                    </div>
+                    <div class="castle-item">
+                        <img src="castle/oren.jpg" alt="Oren Castle">
+                        <h4>Oren Castle</h4>
+                        <span class="c-day" data-en="Sunday" data-el="Κυριακή">Sunday</span>
+                        <span>13 Dec 2026 — <strong>22:00</strong></span>
+                    </div>
+                </div>
             </div>
+
 
 <div class="card">
   <h3>Augmentation System</h3>
@@ -689,6 +776,7 @@ li img {
             document.getElementById('t-dl1').innerText = t.dl1;
             document.getElementById('t-dl2').innerText = t.dl2;
             document.getElementById('t-dl3').innerText = t.dl3;
+            document.querySelectorAll('.c-day').forEach(el => el.textContent = el.getAttribute('data-' + lang));
 
             document.getElementById('t-feat').innerText = t.feat;
             document.getElementById('t-p2w').innerHTML = t.p2w;
@@ -707,10 +795,12 @@ li img {
         // Expand cards when clicked
         document.querySelectorAll('.card').forEach(card => {
             card.addEventListener('click', function() {
-                const title = this.querySelector('h3').innerHTML;
-                const body = this.querySelector('p').innerHTML;
-                document.getElementById('expTitle').innerHTML = title;
-                document.getElementById('expBody').innerHTML = body;
+            const title = this.querySelector('h3').innerHTML;
+            const clone = this.cloneNode(true);
+            clone.querySelector('h3').remove();
+            document.getElementById('expTitle').innerHTML = title;
+            document.getElementById('expBody').innerHTML = clone.innerHTML;
+
                 document.getElementById('expHint').innerText = lang === 'el' 
                     ? 'Κάντε κλικ οπουδήποτε έξω για επιστροφή' 
                     : 'Click anywhere outside to close';
