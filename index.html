@@ -916,8 +916,64 @@ li img {
         &copy; <span id="year">2026</span> www.L2Archon.gr — All Rights Reserved.
     </footer>
 
-
     <script>
+        // ===== 1. ORIGINAL PAGE SCRIPTS (LANGUAGE, CARDS, DOWNLOADS) =====
+        let currentLang = 'el';
+
+        function toggleLang() {
+            currentLang = (currentLang === 'el') ? 'en' : 'el';
+            const isEn = currentLang === 'en';
+
+            document.getElementById('langBtn').textContent = isEn ? 'Ελληνικά (GR)' : 'English (EN)';
+            document.getElementById('t-title').textContent = isEn ? 'Something Great is Coming' : 'Κάτι εξαιρετικό έρχεται';
+            document.getElementById('t-sub').textContent = isEn
+                ? 'We are preparing something special. Stay tuned — we will be with you very soon.'
+                : 'Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα.';
+            document.getElementById('t-dl1').textContent = isEn ? 'Download Patch 1 (Soon)' : 'Download Patch 1 (Σύντομα)';
+            document.getElementById('t-dl2').textContent = isEn ? 'Download Patch 2 (Soon)' : 'Download Patch 2 (Σύντομα)';
+            document.getElementById('t-dl3').textContent = isEn ? 'Updater Patch 1 (Soon)' : 'Updater Patch 1 (Σύντομα)';
+            document.getElementById('t-feat').textContent = isEn ? 'Server Features' : 'Χαρακτηριστικά Server';
+            document.getElementById('t-cust').innerHTML = isEn
+                ? '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Authentic Interlude experience.'
+                : '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.';
+            document.getElementById('t-more').textContent = isEn
+                ? 'Balanced classes, active staff, and many more features coming soon!'
+                : 'Ισορροπημένες κλάσεις, ενεργό staff και πολλά περισσότερα χαρακτηριστικά σύντομα!';
+            document.getElementById('t-mtxt').textContent = isEn
+                ? 'Server files will be uploaded very soon on our Discord:'
+                : 'Τα αρχεία του server θα ανέβουν πολύ σύντομα στο Discord μας:';
+            document.getElementById('t-mbtn').textContent = isEn ? 'Join Discord for Updates' : 'Μπες στο Discord για Ενημερώσεις';
+            document.getElementById('t-mclose').textContent = isEn ? 'Close' : 'Κλείσιμο';
+
+            document.querySelectorAll('.c-day').forEach(el => {
+                el.textContent = isEn ? el.dataset.en : el.dataset.el;
+            });
+        }
+
+        function openModal() {
+            document.getElementById('dlModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('dlModal').style.display = 'none';
+        }
+
+        function closeCard() {
+            document.getElementById('cardOverlay').style.display = 'none';
+        }
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h3').innerHTML;
+                const clone = card.cloneNode(true);
+                clone.querySelector('h3').remove();
+                document.getElementById('expTitle').innerHTML = title;
+                document.getElementById('expBody').innerHTML = clone.innerHTML;
+                document.getElementById('cardOverlay').style.display = 'flex';
+            });
+        });
+
+        // ===== 2. TWITCH LIVE STREAMS SYSTEM =====
         const APPROVED_LEFT = [];
         const APPROVED_RIGHT = [];
         const DISCORD_WEBHOOK_URL = "";
@@ -995,5 +1051,6 @@ li img {
         renderTwitchTabs("right", APPROVED_RIGHT);
     </script>
 
-</body>
+   </body>
 </html>
+
