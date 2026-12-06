@@ -40,8 +40,18 @@
   .twitch-left { left: 2.5%; }
   .twitch-right { right: 2.5%; }
   @media (max-width: 1200px) {
-    .twitch-box { display: none; }
+    .twitch-box {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      width: 90%;
+      max-width: 360px;
+      height: 200px;
+      margin: 12px auto;
+    }
   }
+
 
 
 
