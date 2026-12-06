@@ -21,6 +21,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+  .twitch-box {
+    position: absolute;
+    top: 430px;
+    width: 240px;
+    height: 140px;
+    border: 2px solid #d4af37;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  }
+  .twitch-left { left: 3%; }
+  .twitch-right { right: 3%; }
+  @media (max-width: 1100px) {
+    .twitch-box { display: none; }
+  }
+
+
+
+        
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             background-color: #090a0f;
@@ -515,7 +535,32 @@ li img {
     </style>
 </head>
 <body>
+<!-- Left Twitch Stream -->
+<div class="twitch-box twitch-left">
+  <iframe
+    src="https://twitch.tv"
+    height="100%"
+    width="100%"
+    frameborder="0"
+    allowfullscreen="true">
+  </iframe>
+</div>
 
+<!-- Right Twitch Stream -->
+<div class="twitch-box twitch-right">
+  <iframe
+    src="https://twitch.tv"
+    height="100%"
+    width="100%"
+    frameborder="0"
+    allowfullscreen="true">
+  </iframe>
+</div>
+
+
+
+
+    
     <div class="top-bar">
         <div class="socials">
             <a href="https://www.facebook.com/Lineage2006/" target="_blank" class="social-btn facebook">
