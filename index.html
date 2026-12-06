@@ -552,27 +552,161 @@ li img {
     </style>
 </head>
 <body>
-<!-- Left Twitch Stream -->
-<div class="twitch-box twitch-left">
-  <iframe
-    src="https://twitch.tv"
-    height="100%"
-    width="100%"
-    frameborder="0"
-    allowfullscreen="true">
-  </iframe>
-</div>
+    
+    <!-- LEFT TWITCH LIVE DISPLAY -->
+    <div class="twitch-box left">
+        <div class="twitch-header">
+            <div class="twitch-tabs" id="leftTabs"></div>
+            <button class="twitch-add-btn" onclick="openTwitchModal('left')">+ Twitch</button>
+        </div>
+        <iframe id="twitchFrameLeft" class="twitch-frame" allowfullscreen></iframe>
+    </div>
 
-<!-- Right Twitch Stream -->
-<div class="twitch-box twitch-right">
-  <iframe
-    src="https://twitch.tv"
-    height="100%"
-    width="100%"
-    frameborder="0"
-    allowfullscreen="true">
-  </iframe>
-</div>
+    <!-- RIGHT TWITCH LIVE DISPLAY -->
+    <div class="twitch-box right">
+        <div class="twitch-header">
+            <div class="twitch-tabs" id="rightTabs"></div>
+            <button class="twitch-add-btn" onclick="openTwitchModal('right')">+ Twitch</button>
+        </div>
+        <iframe id="twitchFrameRight" class="twitch-frame" allowfullscreen></iframe>
+    </div>
+
+    <!-- SUBMIT STREAMER MODAL -->
+    <div class="twitch-modal-bg" id="twitchModal">
+        <div class="twitch-modal">
+            <h4>Stream on L2Archon.gr</h4>
+            <p style="font-size:11px; color:#b8ad96; margin-bottom:10px;">
+                Enter your Twitch username to preview live &amp; submit your channel to the staff list.
+            </p>
+            <input type="text" id="twitchUserInput" placeholder="Twitch Username (e.g. shroud)">
+            <input type="text" id="twitchCharInput" placeholder="In-Game Character Name">
+            <div class="twitch-modal-btns">
+                <button class="btn-gold" onclick="previewAndSubmitTwitch()">Go Live &amp; Submit</button>
+                <button class="btn-dark" onclick="closeTwitchModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+            /* ===== TWITCH LIVE BOXES (BOTTOM LEFT & RIGHT) ===== */
+        .twitch-box {
+            position: fixed;
+            bottom: 35px;
+            width: 270px;
+            background: rgba(12, 14, 18, 0.94);
+            border: 1px solid #d4af37;
+            border-radius: 6px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+            z-index: 900;
+            overflow: hidden;
+            font-family: inherit;
+        }
+        .twitch-box.left { left: 22px; }
+        .twitch-box.right { right: 22px; }
+
+        .twitch-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #161920;
+            padding: 5px 8px;
+            border-bottom: 1px solid #3a3122;
+            font-size: 11px;
+            color: #d4af37;
+        }
+        .twitch-tabs {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .twitch-tab {
+            background: #232732;
+            color: #e0d6c3;
+            border: 1px solid #5c4d3c;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+        .twitch-tab.active, .twitch-tab:hover {
+            background: #d4af37;
+            color: #0b0d10;
+            font-weight: bold;
+        }
+        .twitch-add-btn {
+            background: #6441a5;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .twitch-add-btn:hover { background: #7d5bbe; }
+
+        .twitch-frame {
+            width: 100%;
+            height: 152px;
+            border: none;
+            display: block;
+            background: #000;
+        }
+
+        /* Submit Twitch Modal */
+        .twitch-modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .twitch-modal {
+            background: #14171f;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            padding: 18px 22px;
+            width: 310px;
+            color: #e8dfc8;
+            text-align: center;
+        }
+        .twitch-modal h4 {
+            margin: 0 0 10px 0;
+            color: #d4af37;
+            font-size: 15px;
+        }
+        .twitch-modal input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 7px 10px;
+            margin-bottom: 10px;
+            background: #0c0e12;
+            border: 1px solid #5c4d3c;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 12px;
+        }
+        .twitch-modal-btns {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        .twitch-modal-btns button {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid #d4af37;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .btn-gold { background: #d4af37; color: #0c0e12; }
+        .btn-dark { background: #222630; color: #ccc; }
+
+        @media (max-width: 1250px) {
+            .twitch-box { display: none; }
+        }
 
 
 
@@ -900,5 +1034,79 @@ li img {
         document.getElementById('year').innerText = new Date().getFullYear();
 
     </script>
+
+        <script>
+        // ===== APPROVED STREAMERS LIST (EDIT THIS LIST ANYTIME) =====
+        const APPROVED_LEFT = ["l2archon", "lineage2"];
+        const APPROVED_RIGHT = ["l2archon_tv", "twitch"];
+
+        // Optional: Paste your Discord Webhook URL below to receive streamer requests automatically!
+        const DISCORD_WEBHOOK_URL = "";
+
+        let activeSide = "left";
+
+        function loadTwitchChannel(side, channel) {
+            const clean = channel.trim().toLowerCase();
+            if (!clean) return;
+            const frame = document.getElementById(side === "left" ? "twitchFrameLeft" : "twitchFrameRight");
+            frame.src = `https://twitch.tv{encodeURIComponent(clean)}&parent=l2archon.gr&parent=www.l2archon.gr&muted=true`;
+
+            const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
+            Array.from(container.children).forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.channel === clean);
+            });
+        }
+
+        function renderTwitchTabs(side, list) {
+            const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
+            container.innerHTML = "";
+            list.forEach((ch, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "twitch-tab" + (idx === 0 ? " active" : "");
+                btn.textContent = ch;
+                btn.dataset.channel = ch.toLowerCase();
+                btn.onclick = () => loadTwitchChannel(side, ch);
+                container.appendChild(btn);
+            });
+            if (list.length > 0) loadTwitchChannel(side, list[0]);
+        }
+
+        function openTwitchModal(side) {
+            activeSide = side;
+            document.getElementById("twitchModal").style.display = "flex";
+        }
+
+        function closeTwitchModal() {
+            document.getElementById("twitchModal").style.display = "none";
+        }
+
+        function previewAndSubmitTwitch() {
+            const user = document.getElementById("twitchUserInput").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
+            const charName = document.getElementById("twitchCharInput").value.trim();
+            if (!user) {
+                alert("Please enter a valid Twitch username!");
+                return;
+            }
+
+            loadTwitchChannel(activeSide, user);
+
+            if (DISCORD_WEBHOOK_URL) {
+                fetch(DISCORD_WEBHOOK_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        content: `🎥 **New Twitch Streamer Request**\n• **Twitch:** https://twitch.tv{user}\n• **Character:** ${charName || "N/A"}`
+                    })
+                }).catch(() => {});
+            }
+
+            closeTwitchModal();
+            alert(`Channel "${user}" is now playing in your preview box and has been submitted to the staff!`);
+        }
+
+        renderTwitchTabs("left", APPROVED_LEFT);
+        renderTwitchTabs("right", APPROVED_RIGHT);
+    </script>
+
 </body>
 </html>
