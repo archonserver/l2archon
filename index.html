@@ -646,25 +646,24 @@ li img {
     <div class="twitch-box left">
         <div class="twitch-header">
             <div class="twitch-tabs" id="leftTabs"></div>
-            <button class="twitch-add-btn" onclick="openTwitchModal('left')">+ Twitch</button>
+            <button type="button" class="twitch-add-btn" onclick="openTwitchModal('left')">+ Twitch</button>
         </div>
-       <iframe id="twitchFrameLeft" class="twitch-frame" scrolling="no" allowfullscreen></iframe>
-     <div id="placeholderLeft" style="height:152px; display:flex; align-items:center; justify-content:center; color:#8f8570; font-size:11px;">No Live Stream &bull; Click + Twitch</div>
-
-
+        <iframe id="twitchFrameLeft" class="twitch-frame" style="display:none;" scrolling="no" allowfullscreen></iframe>
+        <div id="placeholderLeft" style="height:152px; display:flex; align-items:center; justify-content:center; color:#b8ad96; font-size:12px;">No Live Stream &bull; Click + Twitch</div>
     </div>
 
     <!-- RIGHT TWITCH LIVE DISPLAY -->
     <div class="twitch-box right">
         <div class="twitch-header">
             <div class="twitch-tabs" id="rightTabs"></div>
-            <button class="twitch-add-btn" onclick="openTwitchModal('right')">+ Twitch</button>
-        </div>   
-        <iframe id="twitchFrameRight" class="twitch-frame" scrolling="no" allowfullscreen></iframe>
-     <div id="placeholderRight" style="height:152px; display:flex; align-items:center; justify-content:center; color:#8f8570; font-size:11px;">No Live Stream &bull; Click + Twitch</div>
-
-
+            <button type="button" class="twitch-add-btn" onclick="openTwitchModal('right')">+ Twitch</button>
+        </div>
+        <iframe id="twitchFrameRight" class="twitch-frame" style="display:none;" scrolling="no" allowfullscreen></iframe>
+        <div id="placeholderRight" style="height:152px; display:flex; align-items:center; justify-content:center; color:#b8ad96; font-size:12px;">No Live Stream &bull; Click + Twitch</div>
     </div>
+
+
+
 
     <!-- SUBMIT STREAMER MODAL -->
     <div class="twitch-modal-bg" id="twitchModal">
@@ -919,101 +918,9 @@ li img {
 
 
 <script>
-        let lang = 'el';
-        const texts = {
-            el: {
-                btn: "English (EN)",
-                title: "Κάτι εξαιρετικό έρχεται",
-                sub: "Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα.",
-                dl1: "Download Patch 1 (Σύντομα)",
-                dl2: "Download Patch 2 (Σύντομα)",
-                dl3: "Updater Patch 1 (Σύντομα)",
-                feat: "Χαρακτηριστικά Server",
-                p2w: "<strong>No Pay&amp;win</strong> — Δίκαιο παιχνίδι για όλους χωρίς πλεονεκτήματα επί πληρωμή.<br><br><strong>Farm System:</strong> All hunting areas of the game only drop <strong>Adena</strong>, <strong>Event-Medal</strong> and <strong>Bloody Pa'agrio</strong>, varying only according to their level.<br><br>The other drops, considered disposable in a PvP server (materials, recipes, parts, etc) were completely removed from the game.",
-                cust: "<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.",
-                more: "Ισορροπημένες κλάσεις, ενεργό staff και πολλά περισσότερα χαρακτηριστικά σύντομα!",
-                castle: "",
-                mtxt: "Τα αρχεία του server θα ανέβουν πολύ σύντομα στο Discord μας:",
-                mbtn: "Μπες στο Discord για Ενημερώσεις",
-                mclose: "Κλείσιμο"
-            },
-            en: {
-                btn: "Ελληνικά (ΕΛ)",
-                title: "Something Great is Coming",
-                sub: "We are preparing something special. Stay tuned — we will be with you very soon.",
-                dl1: "Download Patch 1 (Soon)",
-                dl2: "Download Patch 2 (Soon)",
-                dl3: "Updater Patch 1 (Soon)",
-                feat: "Server Features",
-                p2w: "<strong>No Pay&amp;win</strong> — Fair gameplay for everyone with no paid advantages.<br><br><strong>Farm System:</strong> All hunting areas of the game only drop <strong>Adena</strong>, <strong>Event-Medal</strong> and <strong>Bloody Pa'agrio</strong>, varying only according to their level.<br><br>The other drops, considered disposable in a PvP server (materials, recipes, parts, etc) were completely removed from the game.",
-                cust: "<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Authentic Interlude experience.",
-                more: "Balanced classes, active staff, and many more features coming soon!",
-                castle: "",
-                mtxt: "Server files will be uploaded very soon on our Discord:",
-                mbtn: "Join Discord for Updates",
-                mclose: "Close"
-            }
-        };
-
-
-        function toggleLang() {
-            lang = lang === 'el' ? 'en' : 'el';
-            const t = texts[lang];
-            document.getElementById('langBtn').innerText = t.btn;
-            document.getElementById('t-title').innerText = t.title;
-            document.getElementById('t-sub').innerText = t.sub;
-            document.getElementById('t-dl1').innerText = t.dl1;
-            document.getElementById('t-dl2').innerText = t.dl2;
-            document.getElementById('t-dl3').innerText = t.dl3;
-            document.querySelectorAll('.c-day').forEach(el => el.textContent = el.getAttribute('data-' + lang));
-
-            document.getElementById('t-feat').innerText = t.feat;
-            document.getElementById('t-p2w').innerHTML = t.p2w;
-            document.getElementById('t-cust').innerHTML = t.cust;
-            document.getElementById('t-more').innerText = t.more;
-           
-
-           
-
-            document.getElementById('t-mtxt').innerText = t.mtxt;
-            document.getElementById('t-mbtn').innerText = t.mbtn;
-            document.getElementById('t-mclose').innerText = t.mclose;
-        }
-         lang = 'el'; toggleLang();
-
-        // Expand cards when clicked
-        document.querySelectorAll('.card').forEach(card => {
-            card.addEventListener('click', function() {
-            const title = this.querySelector('h3').innerHTML;
-            const clone = this.cloneNode(true);
-            clone.querySelector('h3').remove();
-            document.getElementById('expTitle').innerHTML = title;
-            document.getElementById('expBody').innerHTML = clone.innerHTML;
-
-                document.getElementById('expHint').innerText = lang === 'el' 
-                    ? 'Κάντε κλικ οπουδήποτε έξω για επιστροφή' 
-                    : 'Click anywhere outside to close';
-                document.getElementById('cardOverlay').style.display = 'flex';
-            });
-        });
-
-        function closeCard() {
-            document.getElementById('cardOverlay').style.display = 'none';
-
-        }
-     
-        function openModal() { document.getElementById('dlModal').style.display = 'flex'; }
-        function closeModal() { document.getElementById('dlModal').style.display = 'none'; }
-        
-        document.getElementById('year').innerText = new Date().getFullYear();
-
-    </script>
-
-        <script>
-        // ===== APPROVED STREAMERS LIST (VENDOS EMRA REALE TE TWITCH KETU) =====
+   
         const APPROVED_LEFT = [];
         const APPROVED_RIGHT = [];
-
         const DISCORD_WEBHOOK_URL = "";
         let activeSide = "left";
 
@@ -1051,6 +958,43 @@ li img {
             });
             loadTwitchChannel(side, list.length > 0 ? list[0] : "");
         }
+
+        function openTwitchModal(side) {
+            activeSide = side;
+            document.getElementById("twitchModal").style.display = "flex";
+        }
+
+        function closeTwitchModal() {
+            document.getElementById("twitchModal").style.display = "none";
+        }
+
+        function previewAndSubmitTwitch() {
+            const user = document.getElementById("twitchUserInput").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
+            const charName = document.getElementById("twitchCharInput").value.trim();
+            if (!user) {
+                alert("Please enter a valid Twitch username!");
+                return;
+            }
+
+            loadTwitchChannel(activeSide, user);
+
+            if (DISCORD_WEBHOOK_URL) {
+                fetch(DISCORD_WEBHOOK_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        content: `🎥 **New Twitch Streamer Request**\n• **Twitch:** https://twitch.tv{user}\n• **Character:** ${charName || "N/A"}`
+                    })
+                }).catch(() => {});
+            }
+
+            closeTwitchModal();
+            alert(`Channel "${user}" is now playing in your preview box and has been submitted to the staff!`);
+        }
+
+        renderTwitchTabs("left", APPROVED_LEFT);
+        renderTwitchTabs("right", APPROVED_RIGHT);
+   
 
 
 </body>
