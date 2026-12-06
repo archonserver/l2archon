@@ -649,6 +649,8 @@ li img {
             <button class="twitch-add-btn" onclick="openTwitchModal('left')">+ Twitch</button>
         </div>
        <iframe id="twitchFrameLeft" class="twitch-frame" scrolling="no" allowfullscreen></iframe>
+     <div id="placeholderLeft" style="height:152px; display:flex; align-items:center; justify-content:center; color:#8f8570; font-size:11px;">No Live Stream &bull; Click + Twitch</div>
+
 
     </div>
 
@@ -659,6 +661,8 @@ li img {
             <button class="twitch-add-btn" onclick="openTwitchModal('right')">+ Twitch</button>
         </div>   
         <iframe id="twitchFrameRight" class="twitch-frame" scrolling="no" allowfullscreen></iframe>
+     <div id="placeholderRight" style="height:152px; display:flex; align-items:center; justify-content:center; color:#8f8570; font-size:11px;">No Live Stream &bull; Click + Twitch</div>
+
 
     </div>
 
@@ -734,7 +738,7 @@ li img {
 <div class="card">
   <h3>Interlude C6 x35</h3>
 <p>Best Interlude C6 is Coming Stay tuned. <strong>100% Interlude files C6</strong>.<br><br>
-  <img src="icons/pc.png" alt=""> Time Server, Site and Forum - <strong>GMT +2</strong><br>
+  <img src="icons/l2.png" alt=""> Time Server, Site and Forum - <strong>GMT +2</strong><br>
   <img src="icons/exp.png" alt="">Experience (EXP) Rates - <strong>x35</strong> Exp - <strong>x35</strong> Sp<br>
   <img src="icons/adena.png" alt=""> Adena Drop - <strong>x45</strong><br>
   <img src="icons/drop.png" alt=""> Item Drop - <strong>x10</strong><br>
@@ -1006,19 +1010,26 @@ li img {
     </script>
 
         <script>
-        // ===== APPROVED STREAMERS LIST (EDIT THIS LIST ANYTIME) =====
-        const APPROVED_LEFT = ["l2archon", "lineage2"];
-        const APPROVED_RIGHT = ["l2archon_tv", "twitch"];
+        // ===== APPROVED STREAMERS LIST (VENDOS EMRA REALE TE TWITCH KETU) =====
+        const APPROVED_LEFT = [];
+        const APPROVED_RIGHT = [];
 
-        // Optional: Paste your Discord Webhook URL below to receive streamer requests automatically!
         const DISCORD_WEBHOOK_URL = "";
-
         let activeSide = "left";
 
         function loadTwitchChannel(side, channel) {
             const clean = channel.trim().toLowerCase();
-            if (!clean) return;
             const frame = document.getElementById(side === "left" ? "twitchFrameLeft" : "twitchFrameRight");
+            const placeholder = document.getElementById(side === "left" ? "placeholderLeft" : "placeholderRight");
+
+            if (!clean) {
+                frame.style.display = "none";
+                if (placeholder) placeholder.style.display = "flex";
+                return;
+            }
+
+            if (placeholder) placeholder.style.display = "none";
+            frame.style.display = "block";
             frame.src = `https://twitch.tv{encodeURIComponent(clean)}&parent=l2archon.gr&parent=www.l2archon.gr&muted=true`;
 
             const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
@@ -1038,45 +1049,9 @@ li img {
                 btn.onclick = () => loadTwitchChannel(side, ch);
                 container.appendChild(btn);
             });
-            if (list.length > 0) loadTwitchChannel(side, list[0]);
+            loadTwitchChannel(side, list.length > 0 ? list[0] : "");
         }
 
-        function openTwitchModal(side) {
-            activeSide = side;
-            document.getElementById("twitchModal").style.display = "flex";
-        }
-
-        function closeTwitchModal() {
-            document.getElementById("twitchModal").style.display = "none";
-        }
-
-        function previewAndSubmitTwitch() {
-            const user = document.getElementById("twitchUserInput").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
-            const charName = document.getElementById("twitchCharInput").value.trim();
-            if (!user) {
-                alert("Please enter a valid Twitch username!");
-                return;
-            }
-
-            loadTwitchChannel(activeSide, user);
-
-            if (DISCORD_WEBHOOK_URL) {
-                fetch(DISCORD_WEBHOOK_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        content: `🎥 **New Twitch Streamer Request**\n• **Twitch:** https://twitch.tv{user}\n• **Character:** ${charName || "N/A"}`
-                    })
-                }).catch(() => {});
-            }
-
-            closeTwitchModal();
-            alert(`Channel "${user}" is now playing in your preview box and has been submitted to the staff!`);
-        }
-
-        renderTwitchTabs("left", APPROVED_LEFT);
-        renderTwitchTabs("right", APPROVED_RIGHT);
-    </script>
 
 </body>
 </html>
