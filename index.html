@@ -994,6 +994,7 @@ li img {
             frame.style.display = "block";
             frame.src = `https://twitch.tv{encodeURIComponent(clean)}&parent=l2archon.gr&parent=www.l2archon.gr&muted=true`;
 
+
             const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
             Array.from(container.children).forEach(btn => {
                 btn.classList.toggle("active", btn.dataset.channel === clean);
