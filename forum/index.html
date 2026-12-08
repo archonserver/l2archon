@@ -162,6 +162,56 @@
             color: #64748b;
             font-size: 0.85rem;
         }
+        
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .top-bar {
+                position: relative;
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px 10px;
+            }
+            .logo {
+                font-size: 1.25rem;
+            }
+            .nav-menu {
+                justify-content: center;
+                gap: 6px;
+            }
+            .nav-btn {
+                padding: 6px 10px;
+                font-size: 0.72rem;
+            }
+            .container {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+            .forum-header h1 {
+                font-size: 1.45rem;
+            }
+            .btn-new-topic {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+            .forum-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                padding: 14px 15px;
+            }
+            .forum-stats {
+                text-align: left;
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                font-size: 0.78rem;
+            }
+            .discussion-box {
+                padding: 16px;
+            }
+        }
+
+        
     </style>
 </head>
 <body>
