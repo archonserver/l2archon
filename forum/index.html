@@ -1,1 +1,280 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L2Archon Forum | Lineage 2 Interlude C6 x35</title>
+    <link rel="icon" type="image/png" href="../l2favicon.png">
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #090a0f;
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, #090a0f 70%);
+            color: #e2e8f0;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 25px;
+            background: rgba(9, 10, 15, 0.95);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        .nav-menu { display: flex; gap: 10px; flex-wrap: wrap; }
+        .nav-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #e2e8f0;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: #d4af37;
+            color: #f5cb5c;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .forum-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .forum-header h1 {
+            font-family: 'Cinzel', serif;
+            color: #f5cb5c;
+            font-size: 2rem;
+        }
+        .btn-new-topic {
+            background: linear-gradient(135deg, #d4af37, #aa8220);
+            color: #090a0f;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .category-box {
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        .cat-title {
+            background: rgba(212, 175, 55, 0.14);
+            padding: 12px 20px;
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .forum-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        .forum-row:last-child { border-bottom: none; }
+        .forum-row:hover { background: rgba(212, 175, 55, 0.06); }
+        .forum-info h3 { color: #fff; font-size: 1rem; margin-bottom: 4px; }
+        .forum-info p { color: #94a3b8; font-size: 0.85rem; }
+        .forum-stats {
+            text-align: right;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            min-width: 110px;
+        }
+        .forum-stats span { display: block; color: #d4af37; font-weight: 600; }
+
+        /* Discussion Board Area */
+        .discussion-box {
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 24px;
+            margin-top: 30px;
+        }
+        .discussion-box h2 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 14px;
+            font-size: 1.3rem;
+        }
+        .post-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+        .post-form input, .post-form textarea, .post-form select {
+            background: #090a0f;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .topic-item {
+            background: rgba(9, 10, 15, 0.75);
+            border-left: 3px solid #d4af37;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+        .topic-meta { font-size: 0.78rem; color: #d4af37; margin-bottom: 6px; }
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <a href="https://l2archon.gr" class="logo">L2ARCHON</a>
+        <nav class="nav-menu">
+            <a href="https://l2archon.gr" class="nav-btn">Home</a>
+            <a href="https://l2archon.gr" class="nav-btn">Info</a>
+            <a href="https://youtube.com" target="_blank" class="nav-btn">Media</a>
+            <a href="https://l2archon.gr" class="nav-btn">Downloads</a>
+            <a href="https://l2archon.gr" class="nav-btn">Rules</a>
+            <a href="https://l2archon.gr/forum" class="nav-btn active">Forum</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="forum-header">
+            <h1>Community Forum</h1>
+            <a href="#new-post" class="btn-new-topic">+ New Topic</a>
+        </div>
+
+        <!-- Category 1 -->
+        <div class="category-box">
+            <div class="cat-title">Official Server Information</div>
+            <div class="forum-row" onclick="filterCat('Announcements')">
+                <div class="forum-info">
+                    <h3>Announcements &amp; Updates</h3>
+                    <p>Official news, grand opening dates, patch notes, and server maintenance.</p>
+                </div>
+                <div class="forum-stats"><span>Official</span>Staff Only</div>
+            </div>
+            <div class="forum-row" onclick="filterCat('Rules')">
+                <div class="forum-info">
+                    <h3>Server Rules &amp; Policies</h3>
+                    <p>Gameplay rules, anti-bot policy, and fair play guidelines.</p>
+                </div>
+                <div class="forum-stats"><span>Important</span>Read First</div>
+            </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="category-box">
+            <div class="cat-title">Lineage 2 Interlude Community</div>
+            <div class="forum-row" onclick="filterCat('General')">
+                <div class="forum-info">
+                    <h3>General Discussion</h3>
+                    <p>Talk about classes, Olympiad, Castle Sieges, and PvP strategies.</p>
+                </div>
+                <div class="forum-stats"><span>Active</span>Open</div>
+            </div>
+            <div class="forum-row" onclick="filterCat('Clans')">
+                <div class="forum-info">
+                    <h3>Clan Recruitment</h3>
+                    <p>Looking for a clan or recruiting players for your CP? Post here.</p>
+                </div>
+                <div class="forum-stats"><span>Clans &amp; CP</span>Open</div>
+            </div>
+            <div class="forum-row" onclick="filterCat('Support')">
+                <div class="forum-info">
+                    <h3>Bug Reports &amp; Technical Support</h3>
+                    <p>Report issues or get help with the game client and patch.</p>
+                </div>
+                <div class="forum-stats"><span>Support</span>24/7</div>
+            </div>
+        </div>
+
+        <!-- Live Community Board -->
+        <div class="discussion-box" id="new-post">
+            <h2>Recent Discussions &amp; Post a Topic</h2>
+            <form class="post-form" onsubmit="addTopic(event)">
+                <select id="topicCategory">
+                    <option value="General">Category: General Discussion</option>
+                    <option value="Clans">Category: Clan Recruitment</option>
+                    <option value="Support">Category: Bug Reports &amp; Support</option>
+                </select>
+                <input type="text" id="authorName" placeholder="Your Character / Nickname" required>
+                <input type="text" id="topicTitle" placeholder="Topic Title" required>
+                <textarea id="topicText" rows="3" placeholder="Write your message here..." required></textarea>
+                <button type="submit" class="btn-new-topic" style="align-self:flex-start;">Publish Topic</button>
+            </form>
+
+            <div id="topicsList">
+                <div class="topic-item">
+                    <div class="topic-meta">[Announcements] Posted by <strong>Admin</strong> • Official</div>
+                    <h4 style="color:#fff; margin-bottom:4px;">Welcome to L2Archon Interlude C6 x35!</h4>
+                    <h4 style="color:#fff; margin-bottom:4px;">Welcome to L2Archon Interlude C6 x35!</h4>
+                    <p style="color:#cbd5e1; font-size:0.88rem;">Prepare your clans! Join our official Discord for live updates, beta testing, and grand opening rewards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 www.L2Archon.gr — All Rights Reserved.
+    </footer>
+
+    <script>
+        function addTopic(e) {
+            e.preventDefault();
+            const cat = document.getElementById('topicCategory').value;
+            const author = document.getElementById('authorName').value.trim();
+            const title = document.getElementById('topicTitle').value.trim();
+            const text = document.getElementById('topicText').value.trim();
+
+            const div = document.createElement('div');
+            div.className = 'topic-item';
+            div.innerHTML = `<div class="topic-meta">[${cat}] Posted by <strong>${author}</strong> • Just now</div>
+                             <h4 style="color:#fff; margin-bottom:4px;">${title}</h4>
+                             <p style="color:#cbd5e1; font-size:0.88rem;">${text}</p>`;
+            document.getElementById('topicsList').prepend(div);
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
