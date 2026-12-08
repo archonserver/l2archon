@@ -823,132 +823,74 @@
     </footer>
 
     <script>
-        let currentLang = 'en';
-
-        function toggleLang() {
-            currentLang = (currentLang === 'en') ? 'el' : 'en';
-            const isEn = currentLang === 'en';
-
-            document.getElementById('langBtn').textContent = isEn ? 'Ελληνικά (GR)' : 'English (EN)';
-            document.getElementById('nav-home').textContent = isEn ? 'Home' : 'Αρχική';
-            document.getElementById('nav-info').textContent = isEn ? 'Server Info' : 'Χαρακτηριστικά';
-            document.getElementById('nav-ench').textContent = isEn ? 'Enchant & Sieges' : 'Enchant & Sieges';
-            document.getElementById('nav-rates').textContent = isEn ? 'Full Rates' : 'Αναλυτικά Rates';
-            document.getElementById('nav-dl').textContent = isEn ? 'Downloads' : 'Λήψεις';
-            document.getElementById('t-title').textContent = isEn ? 'Something Great is Coming' : 'Κάτι εξαιρετικό έρχεται';
-            document.getElementById('t-sub').textContent = isEn
-                ? 'We are preparing something special. Stay tuned — we will be with you very soon.'
-                : 'Ετοιμάζουμε κάτι ξεχωριστό. Μείνετε συντονισμένοι — θα είμαστε κοντά σας πολύ σύντομα.';
-            document.getElementById('t-dl1').textContent = isEn ? 'Download Patch 1 (Soon)' : 'Download Patch 1 (Σύντομα)';
-            document.getElementById('t-dl2').textContent = isEn ? 'Download Patch 2 (Soon)' : 'Download Patch 2 (Σύντομα)';
-            document.getElementById('t-dl3').textContent = isEn ? 'Updater Patch 1 (Soon)' : 'Updater Patch 1 (Σύντομα)';
-            document.getElementById('t-feat').textContent = isEn ? 'Server Features' : 'Χαρακτηριστικά Server';
-            document.getElementById('t-cust').innerHTML = isEn
-                ? '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Authentic Interlude experience.'
-                : '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.';
-            document.getElementById('t-more').textContent = isEn
-                ? 'Balanced classes, active staff, and many more features coming soon!'
-                : 'Ισορροπημένες κλάσεις, ενεργό staff και πολλά περισσότερα χαρακτηριστικά σύντομα!';
-            document.getElementById('t-mtxt').textContent = isEn
-                ? 'Server files will be uploaded very soon on our Discord:'
-                : 'Τα αρχεία του server θα ανέβουν πολύ σύντομα στο Discord μας:';
-            document.getElementById('t-mbtn').textContent = isEn ? 'Join Discord for Updates' : 'Μπες στο Discord για Ενημερώσεις';
-            document.getElementById('t-mclose').textContent = isEn ? 'Close' : 'Κλείσιμο';
-
-            document.querySelectorAll('.c-day').forEach(el => {
-                el.textContent = isEn ? el.dataset.en : el.dataset.el;
-            });
-        }
-
-        function openModal() { document.getElementById('dlModal').style.display = 'flex'; }
-        function closeModal() { document.getElementById('dlModal').style.display = 'none'; }
-        function closeCard() { document.getElementById('cardOverlay').style.display = 'none'; }
-
-        function openFullInfoModal() {
-            const card = document.getElementById('mainInfoCard');
-            if (card) {
-const title = card.querySelector('h3').innerHTML;
-const clone = card.cloneNode(true);
-clone.querySelector('h3').remove();
-document.getElementById('expTitle').innerHTML = title;
-document.getElementById('expBody').innerHTML = clone.innerHTML;
-document.getElementById('cardOverlay').style.display = 'flex';
-}
-}
-document.querySelectorAll('.card').forEach(card => {
-card.addEventListener('click', () => {
-const title = card.querySelector('h3').innerHTML;
-const clone = card.cloneNode(true);
-clone.querySelector('h3').remove();
-document.getElementById('expTitle').innerHTML = title;
-document.getElementById('expBody').innerHTML = clone.innerHTML;
-document.getElementById('cardOverlay').style.display = 'flex';
-});
-});
-const APPROVED_LEFT = ["l2archon"];
-const APPROVED_RIGHT = [];
-const DISCORD_WEBHOOK_URL = "";
-let activeSide = "left";
 function loadTwitchChannel(side, channel) {
-const clean = channel.trim().toLowerCase();
-const frame = document.getElementById(side === "left" ? "twitchFrameLeft" : "twitchFrameRight");
-const placeholder = document.getElementById(side === "left" ? "placeholderLeft" : "placeholderRight");
-if (!clean) {
-frame.style.display = "none";
-if (placeholder) placeholder.style.display = "flex";
-return;
+    const clean = channel.trim().toLowerCase();
+    const frame = document.getElementById(side === "left" ? "twitchFrameLeft" : "twitchFrameRight");
+    const placeholder = document.getElementById(side === "left" ? "placeholderLeft" : "placeholderRight");
+    if (!clean) {
+        frame.style.display = "none";
+        if (placeholder) placeholder.style.display = "flex";
+        return;
+    }
+    if (placeholder) placeholder.style.display = "none";
+    frame.style.display = "block";
+    frame.src = "https://twitch.tv" + encodeURIComponent(clean) + "&parent=l2archon.gr&parent=www.l2archon.gr&autoplay=true&muted=true";
+    const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
+    Array.from(container.children).forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.channel === clean);
+    });
 }
-if (placeholder) placeholder.style.display = "none";
-frame.style.display = "block";
-frame.src = "twitch.tv" + encodeURIComponent(clean) + "&parent=l2archon.gr&parent=www.l2archon.gr&autoplay=true&muted=true";
-const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
-Array.from(container.children).forEach(btn => {
-btn.classList.toggle("active", btn.dataset.channel === clean);
-});
-}
+
 function renderTwitchTabs(side, list) {
-const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
-container.innerHTML = "";
-list.forEach((ch, idx) => {
-const btn = document.createElement("button");
-btn.className = "twitch-tab" + (idx === 0 ? " active" : "");
-btn.textContent = ch;
-btn.dataset.channel = ch.toLowerCase();
-btn.onclick = () => loadTwitchChannel(side, ch);
-container.appendChild(btn);
-});
-loadTwitchChannel(side, list.length > 0 ? list[0] : "");
+    const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
+    container.innerHTML = "";
+    list.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "twitch-tab" + (idx === 0 ? " active" : "");
+        btn.textContent = ch;
+        btn.dataset.channel = ch.toLowerCase();
+        btn.onclick = () => loadTwitchChannel(side, ch);
+        container.appendChild(btn);
+    });
+    loadTwitchChannel(side, list.length > 0 ? list[0] : "");
 }
+
 function openTwitchModal(side) {
-activeSide = side;
-document.getElementById("twitchModal").style.display = "flex";
+    activeSide = side;
+    document.getElementById("twitchModal").style.display = "flex";
 }
+
 function closeTwitchModal() {
-document.getElementById("twitchModal").style.display = "none";
+    document.getElementById("twitchModal").style.display = "none";
 }
+
 function previewAndSubmitTwitch() {
-const user = document.getElementById("twitchUserInput").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
-const charName = document.getElementById("twitchCharInput").value.trim();
-if (!user) {
-alert("Please enter a valid Twitch username!");
-return;
+    const user = document.getElementById("twitchUserInput").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
+    const charName = document.getElementById("twitchCharInput").value.trim();
+    if (!user) {
+        alert("Please enter a valid Twitch username!");
+        return;
+    }
+    loadTwitchChannel(activeSide, user);
+    if (DISCORD_WEBHOOK_URL) {
+        fetch(DISCORD_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                content: `🎥 **New Twitch Streamer Request**\n• **Twitch:** https://twitch.tv{user}\n• **Character:** ${charName || "N/A"}`
+            })
+        }).catch(() => {});
+    }
+    closeTwitchModal();
+    alert(`Channel "${user}" is now playing in your preview box and has been submitted to the staff!`);
 }
-loadTwitchChannel(activeSide, user);
-if (DISCORD_WEBHOOK_URL) {
-fetch(DISCORD_WEBHOOK_URL, {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({
-content: 🎥 **New Twitch Streamer Request**\n• **Twitch:** https://twitch.tv{user}\n• **Character:** ${charName || "N/A"}
-})
-}).catch(() => {});
-}
-closeTwitchModal();
-alert(Channel "${user}" is now playing in your preview box and has been submitted to the staff!);
-}
+
 renderTwitchTabs("left", APPROVED_LEFT);
 renderTwitchTabs("right", APPROVED_RIGHT);
-            </script>
+</script>
+</body>
+</html>
+
 </body>
 </html>
 
