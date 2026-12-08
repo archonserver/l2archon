@@ -197,13 +197,18 @@
 
         .top-bar {
             width: 100%;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            max-width: 100%;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            padding: 15px 25px 0 25px;
+            padding: 15px 25px 0 12px;
+        }
+                .nav-right-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
         .nav-menu {
-            grid-column: 2;
             display: flex;
             align-items: center;
             border: 1px solid rgba(212, 175, 55, 0.35);
@@ -215,9 +220,9 @@
             border: none;
             border-right: 1px solid rgba(212, 175, 55, 0.35);
             color: #e2e8f0;
-            padding: 8px 18px;
+            padding: 6px 14px;
             font-family: 'Cinzel', serif;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             text-decoration: none;
         }
@@ -225,18 +230,7 @@
         .nav-btn:hover { background: rgba(212, 175, 55, 0.2); color: #f5cb5c; }
 
 
-        .nav-btn:last-child {
-            border-right: none;
-        }
-
-        .nav-btn:hover {
-            background: rgba(212, 175, 55, 0.2);
-            color: #f5cb5c;
-        }
-
         .lang-switch {
-            grid-column: 3;
-            justify-self: end;
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(212, 175, 55, 0.4);
             color: #d4af37;
@@ -247,7 +241,6 @@
             font-size: 0.85rem;
             transition: 0.2s;
         }
-
         .lang-switch:hover { background: rgba(212, 175, 55, 0.15); }
 
         .container {
@@ -746,23 +739,18 @@ li img {
                 YouTube
             </a>
         </div>
-   
-    
+     
 
-
-        <nav class="nav-menu">
-            <a href="#" class="nav-btn" onclick="return false;">HOME</a>
-            <a href="#" class="nav-btn" onclick="return false;">INFO</a>
-            <a href="#" class="nav-btn" onclick="return false;">MEDIA</a>
-            <a href="https://l2archon.gr/forum" class="nav-btn">Community Server</a>
-        </nav>
-
-        <button class="lang-switch" onclick="toggleLang()" id="langBtn">English (EN)</button>
-    </div>
-
-    <div class="container">
-
-
+        <div class="nav-right-group">
+            <nav class="nav-menu">
+                <a href="#" class="nav-btn" onclick="return false;">HOME</a>
+                <a href="#" class="nav-btn" onclick="return false;">INFO</a>
+                <a href="#" class="nav-btn" onclick="return false;">MEDIA</a>
+                <a href="https://l2archon.gr/forum" class="nav-btn">Community Server</a>
+            </nav>
+            <button class="lang-switch" onclick="toggleLang()" id="langBtn">English (EN)</button>
+        </div>
+</div>
 
     
     <div class="container">
