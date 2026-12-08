@@ -17,6 +17,7 @@
     <link rel="icon" type="image/png" href="l2favicon.png">
     <link href="https://googleapis.com" rel="stylesheet">
 
+
     <style>
         html {
             scroll-behavior: smooth;
@@ -877,7 +878,7 @@ function previewAndSubmitTwitch() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-                content: `🎥 **New Twitch Streamer Request**\n• **Twitch:** https://twitch.tv{user}\n• **Character:** ${charName || "N/A"}`
+                content: `🎥 **New Twitch Streamer Request**\n• **Twitch:** https://twitch.tv${user}\n• **Character:** ${charName || "N/A"}`
             })
         }).catch(() => {});
     }
@@ -891,6 +892,5 @@ renderTwitchTabs("right", APPROVED_RIGHT);
 </body>
 </html>
 
-</body>
-</html>
+
 
