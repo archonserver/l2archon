@@ -387,7 +387,8 @@
             const cat = document.getElementById('topicCategory').value;
             const title = encodeURIComponent(document.getElementById('topicTitle').value.trim());
             const body = encodeURIComponent(document.getElementById('topicText').value.trim());
-           window.open("https://github.com" + GITHUB_REPO + "/issues/new?title=" + title + "&body=" + body + "&labels=" + encodeURIComponent(cat), "_blank");
+           window.open("https://github.com/" + GITHUB_REPO + "/issues/new?title=" + title + "&body=" + body + "&labels=" + encodeURIComponent(cat), "_blank");
+
 
 
         }
