@@ -282,6 +282,8 @@
         <!-- Live Community Board -->
         <div class="discussion-box" id="new-post">
             <h2>Recent Discussions &amp; Post a Topic</h2>
+            <div id="activeFilterBar" style="margin-bottom:14px; font-size:0.85rem; color:#f5cb5c; display:none;"></div>
+
             <form class="post-form" onsubmit="addTopic(event)">
                 <select id="topicCategory">
                     <option value="General">Category: General Discussion</option>
@@ -310,6 +312,33 @@
     </footer>
 
     <script>
+    <script>
+        function filterCat(category) {
+            const bar = document.getElementById('activeFilterBar');
+            const select = document.getElementById('topicCategory');
+
+            if (category === 'ALL') {
+                bar.style.display = 'none';
+                document.querySelectorAll('.topic-item').forEach(el => el.style.display = 'block');
+                return;
+            }
+
+            if (select) {
+                for (let opt of select.options) {
+                    if (opt.value === category) select.value = category;
+                }
+            }
+
+            bar.style.display = 'block';
+            bar.innerHTML = `Showing category: <strong>${category}</strong> &nbsp; <button type="button" onclick="filterCat('ALL')" style="background:#222630; color:#d4af37; border:1px solid #d4af37; padding:3px 8px; border-radius:4px; cursor:pointer; font-size:0.75rem;">Show All</button>`;
+
+            document.querySelectorAll('.topic-item').forEach(el => {
+                el.style.display = (el.dataset.cat === category) ? 'block' : 'none';
+            });
+
+            document.getElementById('new-post').scrollIntoView({ behavior: 'smooth' });
+        }
+
         function addTopic(e) {
             e.preventDefault();
             const cat = document.getElementById('topicCategory').value;
@@ -319,12 +348,16 @@
 
             const div = document.createElement('div');
             div.className = 'topic-item';
+            div.dataset.cat = cat;
             div.innerHTML = `<div class="topic-meta">[${cat}] Posted by <strong>${author}</strong> • Just now</div>
                              <h4 style="color:#fff; margin-bottom:4px;">${title}</h4>
                              <p style="color:#cbd5e1; font-size:0.88rem;">${text}</p>`;
             document.getElementById('topicsList').prepend(div);
+            filterCat(cat);
             e.target.reset();
         }
+    </script>
+
     </script>
 </body>
 </html>
