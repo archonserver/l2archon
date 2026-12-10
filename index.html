@@ -814,7 +814,7 @@ li img {
         
         <div class="card">
             <h3>No Pay &amp; Win /Farm System</h3>
-            <p id="t-p2w"><strong>No Pay&amp;win</strong> - Δίκαιο παιχνίδι για όλους χωρίς πλεονεκτήματα επί πληρωμή.<br><br>
+           <p id="t-pay"><b>No Pay&amp;win</b> - Fair play for everyone with no paid advantages.<br>
             <strong>Farm System:</strong> All hunting areas of the game only drop <strong>Adena</strong>, <strong>Event-Medal</strong> and <strong>Bloody Pa'agrio</strong>, varying only according to their level.<br><br>
             The other drops, considered disposable in a PvP server (materials, recipes, parts, etc) were completely removed from the game.</p>
         </div>
@@ -822,11 +822,11 @@ li img {
 
             <div class="card">
                 <h3>No Custom</h3>
-                <p id="t-cust"><strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.</p>
+                <p id="t-cust"><strong>No custom areas</strong> &amp; <strong>No custom items</strong> - Authentic Interlude experience.</p>
             </div>
             <div class="card">
                 <h3>And More...</h3>
-                <p id="t-more">Ισορροπημένες κλάσεις, ενεργό staff και πολλά περισσότερα χαρακτηριστικά σύντομα!</p>
+                <p id="t-more">Balanced classes, active staff, and many more features coming soon!</p>
             </div>
         </div>
 
@@ -974,6 +974,10 @@ li img {
             document.getElementById('t-dl2').textContent = isEn ? 'Download Patch 2 (Soon)' : 'Download Patch 2 (Σύντομα)';
             document.getElementById('t-dl3').textContent = isEn ? 'Updater Patch 1 (Soon)' : 'Updater Patch 1 (Σύντομα)';
             document.getElementById('t-feat').textContent = isEn ? 'Server Features' : 'Χαρακτηριστικά Server';
+                document.getElementById('t-pay').innerHTML = isEn
+        ? '<b>No Pay&amp;win</b> - Fair play for everyone with no paid advantages.<br><strong>Farm System:</strong> All hunting areas of the game only drop <strong>Adena</strong>, <strong>Event-Medal</strong> and <strong>Bloody Pa\'agrio</strong>, varying only according to the level of the area! The other drops, considered disposable in a PvP server (materials, recipes, parts, etc) were completely removed from the game.'
+        : '<b>No Pay&amp;win</b> - Δίκαιο παιχνίδι για όλους χωρίς πλεονεκτήματα επί πληρωμή.<br><strong>Farm System:</strong> Όλες οι περιοχές farm ρίχνουν μόνο <strong>Adena</strong>, <strong>Event-Medal</strong> και <strong>Bloody Pa\'agrio</strong>, ανάλογα με το level της περιοχής! Όλα τα υπόλοιπα drops (materials, recipes, parts κλπ) έχουν αφαιρεθεί.';
+
             document.getElementById('t-cust').innerHTML = isEn
                 ? '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Authentic Interlude experience.'
                 : '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.';
