@@ -812,6 +812,14 @@ li img {
 
 
         
+        <div class="card">
+            <h3>No Pay &amp; Win /Farm System</h3>
+<p id="t-pay"><b>No Pay&amp;win</b> - Fair play for everyone with no paid advantages.<br>
+<strong>Farm System:</strong> All hunting areas drop <strong>Adena</strong>, <strong>Event-Medal</strong>, and <strong>Bloody Pa'agrio</strong> based on the zone's level, alongside standard Interlude drops (materials, recipes, parts, etc.).</p>
+
+        </div>
+
+
             <div class="card">
                 <h3>No Custom</h3>
                 <p id="t-cust"><strong>No custom areas</strong> &amp; <strong>No custom items</strong> - Authentic Interlude experience.</p>
@@ -821,9 +829,6 @@ li img {
                 <p id="t-more">Balanced classes, active staff, and many more features coming soon!</p>
             </div>
         </div>
-
-            
-        <h3 class="section-title">Enchant System</h3>
 
 <h3 class="section-title">Enchant System</h3>
         <div class="grid">
@@ -976,11 +981,10 @@ li img {
 
             
             document.getElementById('t-cust').innerHTML = isEn
-                
-                 ? '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Authentic Interlude experience.'
+                ? '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Authentic Interlude experience.'
                 : '<strong>No custom areas</strong> &amp; <strong>No custom items</strong> — Αυθεντική Interlude εμπειρία.';
+            document.getElementById('t-more').textContent = isEn
                 ? 'Balanced classes, active staff, and many more features coming soon!'
-            
                 : 'Ισορροπημένες κλάσεις, ενεργό staff και πολλά περισσότερα χαρακτηριστικά σύντομα!';
             document.getElementById('t-mtxt').textContent = isEn
                 ? 'Server files will be uploaded very soon on our Discord:'
