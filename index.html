@@ -1180,7 +1180,25 @@ toggleLang();
 
         renderTwitchTabs("left", APPROVED_LEFT);
         renderTwitchTabs("right", APPROVED_RIGHT);
-    </script>
 
-   </body>
+
+
+
+                renderTwitchTabs("left", APPROVED_LEFT);
+        renderTwitchTabs("right", APPROVED_RIGHT);
+
+        // ===== DISABLE RIGHT CLICK & DEVTOOLS SHORTCUTS =====
+        document.addEventListener("contextmenu", e => e.preventDefault());
+        document.addEventListener("keydown", e => {
+            if (
+                e.key === "F12" ||
+                (e.ctrlKey && e.shiftKey && ["I", "J", "C"].includes(e.key.toUpperCase())) ||
+                (e.ctrlKey && ["U", "S"].includes(e.key.toUpperCase()))
+            ) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
 </html>
+
