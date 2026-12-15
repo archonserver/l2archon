@@ -1084,95 +1084,9 @@ toggleLang();
             });
         });
 
-        // ===== 2. TWITCH LIVE STREAMS SYSTEM =====
-        const APPROVED_LEFT = ["l2archon"];
-        const APPROVED_RIGHT = [];
-        const DISCORD_WEBHOOK_URL = "";
-        let activeSide = "left";
-
-        function loadTwitchChannel(side, channel) {
-            const clean = channel.trim().toLowerCase();
-            const frame = document.getElementById(side === "left" ? "twitchFrameLeft" : "twitchFrameRight");
-            const placeholder = document.getElementById(side === "left" ? "placeholderLeft" : "placeholderRight");
-
-            if (!clean) {
-                frame.style.display = "none";
-                if (placeholder) placeholder.style.display = "flex";
-                return;
-            }
-
-            if (placeholder) placeholder.style.display = "none";
-            frame.style.display = "block";
-          frame.src = "https://player.twitch.tv/?channel=" + encodeURIComponent(clean) + "&parent=l2archon.gr&parent=www.l2archon.gr&autoplay=true&muted=true";
 
 
 
-
-
-
-
-
-            const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
-            Array.from(container.children).forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.channel === clean);
-            });
-        }
-
-        function renderTwitchTabs(side, list) {
-            const container = document.getElementById(side === "left" ? "leftTabs" : "rightTabs");
-            container.innerHTML = "";
-            list.forEach((ch, idx) => {
-                const btn = document.createElement("button");
-                btn.className = "twitch-tab" + (idx === 0 ? " active" : "");
-                btn.textContent = ch;
-                btn.dataset.channel = ch.toLowerCase();
-                btn.onclick = () => loadTwitchChannel(side, ch);
-                container.appendChild(btn);
-            });
-            loadTwitchChannel(side, list.length > 0 ? list[0] : "");
-        }
-
-        function openTwitchModal(side) {
-            activeSide = side;
-            document.getElementById("twitchModal").style.display = "flex";
-        }
-
-        function closeTwitchModal() {
-            document.getElementById("twitchModal").style.display = "none";
-        }
-
-        function previewAndSubmitTwitch() {
-            const user = document.getElementById("twitchUserInput").value.trim().replace(/[^a-zA-Z0-9_]/g, "");
-            const charName = document.getElementById("twitchCharInput").value.trim();
-            if (!user) {
-                alert("Please enter a valid Twitch username!");
-                return;
-            }
-
-            loadTwitchChannel(activeSide, user);
-
-            if (DISCORD_WEBHOOK_URL) {
-                fetch(DISCORD_WEBHOOK_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                       content: `🎥 **New Twitch Streamer Request**\n• **Twitch:** https://twitch.tv{user}\n• **Character:** ${charName || "N/A"}`
-                    })
-                }).catch(() => {});
-            }
-
-            closeTwitchModal();
-            alert(`Channel "${user}" is now playing in your preview box and has been submitted to the staff!`);
-        }
-
-        renderTwitchTabs("left", APPROVED_LEFT);
-        renderTwitchTabs("right", APPROVED_RIGHT);
-
-
-
-
-                renderTwitchTabs("left", APPROVED_LEFT);
-        renderTwitchTabs("right", APPROVED_RIGHT);
 
         // ===== DISABLE RIGHT CLICK & DEVTOOLS SHORTCUTS =====
         document.addEventListener("contextmenu", e => e.preventDefault());
