@@ -911,8 +911,54 @@ p.subtitle {
     }
 }
 
-        
+ /* ===== PAMJA MINIATURË 3x3 VETËM PËR KARTËN CASTLE SIEGE INFO ===== */
+.card:has(.castle-grid) {
+    padding: 12px 10px !important;
+}
+.card:has(.castle-grid) h3 {
+    font-size: 0.85rem !important;
+    margin-bottom: 6px !important;
+    padding-bottom: 4px !important;
+}
+.card .castle-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4px !important;
+    margin-top: 4px !important;
+}
+.card .castle-item {
+    padding: 2px !important;
+    border-radius: 3px !important;
+    background: rgba(10, 14, 24, 0.9) !important;
+}
+.card .castle-item img {
+    width: 100% !important;
+    height: 16px !important;
+    margin-bottom: 2px !important;
+    border-radius: 2px !important;
+    border-width: 1px !important;
+}
+.card .castle-item h4 {
+    font-size: 6px !important;
+    margin: 0 !important;
+    line-height: 1.1 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.card .castle-item span {
+    display: none !important;
+}
+       
+.coming-title {
+    margin-bottom: 2px !important;
+}
+p.subtitle {
+    margin-top: -6px !important;
+    padding-top: 2px !important;
+}
 
+        
     </style>
 </head>
 <body>
