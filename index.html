@@ -181,12 +181,14 @@
             background-size: cover;
             background-position: top center;
             background-repeat: no-repeat;
-            opacity: 0.92;
-            filter: brightness(1.12) contrast(1.1) saturate(1.2);
+            opacity: 1;
+            filter: none;
             z-index: 0;
             pointer-events: none;
-            -webkit-mask-image: linear-gradient(to bottom, black 46%, rgba(0, 0, 0, 0.25) 31%, transparent 43%);
-            mask-image: linear-gradient(to bottom, black 46%, rgba(0, 0, 0, 0.25) 31%, transparent 43%);
+            -webkit-mask-image: radial-gradient(ellipse 30% 22% at 50% 24%, black 55%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.22) 100%);
+            mask-image: radial-gradient(ellipse 30% 22% at 50% 24%, black 55%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.22) 100%);
+  
+
 
 
         }
